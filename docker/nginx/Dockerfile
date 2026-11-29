@@ -1,4 +1,4 @@
-FROM nginx:bookworm
+FROM nginx:stable
 
 RUN apt-get update
 RUN DEBIAN_FRONTEND=noninteractive apt-get --yes install certbot openssl logrotate && \

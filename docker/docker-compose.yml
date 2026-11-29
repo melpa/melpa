@@ -44,7 +44,7 @@ services:
       - /mnt/volume/melpa:/mnt/store/melpa
   rsyncd:
     build: ./rsyncd
-    image: melpa/rsyncd:v3
+    image: melpa/rsyncd:v4
     restart: unless-stopped
     ports:
       - "873:873"

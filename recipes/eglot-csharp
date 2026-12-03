@@ -1,0 +1,3 @@
+(eglot-csharp
+ :fetcher github
+ :repo "razzmatazz/eglot-csharp")

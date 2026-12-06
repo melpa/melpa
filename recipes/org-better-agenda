@@ -1,4 +1,5 @@
 (org-better-agenda
  :fetcher github
  :repo "Jovlang/org-better-agenda"
- :files ("org-better-agenda.el"))
+ :files ("org-better-agenda.el"
+         "recommended-config-for-org-better-agenda.el"))

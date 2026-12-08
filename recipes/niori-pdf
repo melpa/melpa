@@ -1,0 +1,3 @@
+(niori-pdf
+ :fetcher github
+ :repo "ianikeev/niori-pdf")

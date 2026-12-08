@@ -1,1 +1,1 @@
-(insecure-lock :repo "kchanqvq/insecure-lock" :fetcher github)
+(insecure-lock :repo "kparen/insecure-lock" :fetcher github)

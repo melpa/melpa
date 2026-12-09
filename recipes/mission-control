@@ -1,0 +1,1 @@
+(mission-control :repo "joncraven/mission-control-el" :fetcher github :files ("*.el" ("core" "core/*.el") ("ui" "ui/*.el") ("kanban" "kanban/*.el") ("persist" "persist/*.el")))

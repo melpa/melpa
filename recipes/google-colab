@@ -1,0 +1,1 @@
+(google-colab :fetcher github :repo "shishimaru/google-colab.el")

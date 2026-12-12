@@ -1,0 +1,4 @@
+(consult-jj
+ :fetcher github
+ :repo "lanceberge/consult-jj"
+ :files (:defaults "extensions/*.el"))

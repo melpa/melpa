@@ -16,6 +16,7 @@ jobs:
         persist-credentials: false
     - name: Install dependencies
       run: |
+        sudo apt-get update
         sudo apt-get install emacs
         sudo apt-get install git jq mercurial texinfo
 

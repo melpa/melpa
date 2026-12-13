@@ -1,0 +1,1 @@
+(dutch-holidays :repo "pprevos/dutch-holidays" :fetcher github)

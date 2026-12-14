@@ -1,0 +1,1 @@
+(teletext-nos :repo "Ikuyu/emacs-teletext-nos" :fetcher github)

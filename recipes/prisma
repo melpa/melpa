@@ -1,1 +1,0 @@
-(prisma :fetcher github :repo "agzam/prisma.el")

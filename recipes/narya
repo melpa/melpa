@@ -1,0 +1,3 @@
+(narya
+ :fetcher github
+ :repo "https://github.com/gwaithimirdain/narya/tree/master/proofgeneral")

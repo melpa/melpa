@@ -1,3 +1,4 @@
 (narya
  :fetcher github
- :repo "gwaithimirdain/narya")
+ :repo "gwaithimirdain/narya"
+ :files ("proofgeneral/narya-syntax.el" "proofgeneral/narya.el" "proofgeneral/package.nix"))

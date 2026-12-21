@@ -1,4 +1,4 @@
 (shen-elisp
  :repo "pierre-rouleau/shen-elisp"
  :fetcher github
- :files ("shen*.el" (:exclude "shen--install.el"))
+ :files ("shen*.el" (:exclude "shen--install.el")))

@@ -14,6 +14,13 @@ jobs:
       with:
         fetch-depth: 2
         persist-credentials: false
+    - name: Reject PRs targeting master
+      # See https://github.com/melpa/melpa/issues/10323 for discussion
+      run: |
+        if [ "$GITHUB_EVENT_NAME" = "pull_request" ] && [ "$GITHUB_BASE_REF" = "master" ]; then
+          echo "::error::New pull requests must not target 'master'."
+          exit 1
+        fi
     - name: Install dependencies
       run: |
         sudo apt-get update

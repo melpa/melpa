@@ -153,8 +153,8 @@ this list before submitting your package:
   faces, and leave the user to customise the rest.
 - Prefix function names with #' (i.e., the special form ~function~)
   instead of just ' (i.e., the special form ~quote~) to tell the
-  compiler this is [[https://www.gnu.org/software/emacs/manual/html_node/elisp/Anonymous-Functions.html][a function reference]]. E.g., ~(seq-filter #'evenp
-  list)~.
+  compiler this is [[https://www.gnu.org/software/emacs/manual/html_node/elisp/Anonymous-Functions.html][a function reference]].
+  E.g., ~(seq-filter #'evenp list)~.
 
 ** Preparing a pull request to MELPA
 

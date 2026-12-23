@@ -42,9 +42,9 @@ New recipe submissions should adhere to the following guidelines:
 - Reasonably innovative and mature :: MELPA provides a curated set of
      Emacs Lisp packages, not an exhaustive list of every single Emacs
      Lisp file ever created. By default, MELPA maintainers will reject
-     packages that duplicate functionality provided by existing
-     packages, or nascent packages that haven't had time to see real
-     maintenance.  Please try to improve existing packages instead of
+     "pamphletware", nascent packages that haven't had time to see real
+     maintenance, or packages that duplicate functionality provided by
+     existing packages.  Please try to improve existing packages instead of
      creating new ones when possible.
 
 - Official repository :: Packages should be built from the official

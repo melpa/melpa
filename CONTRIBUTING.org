@@ -180,37 +180,27 @@ specifying only files relevant to the package.
 *** Test your recipe
 
 Please test that the package builds properly by following the steps
-below.
+below.  Let ~<NAME>~ denote the filename of the new recipe:
 
-Let ~<NAME>~ denote the filename of the new recipe. Build the recipe
-via ~make recipes/<NAME>~, or with ~C-c C-c~ (~M-x package-build-current-recipe~)
-in the recipe file buffer.  When using (~package-build-current-recipe~), ensure
-that the variables ~package-build-timeout-executable~ and ~package-build-tar-executable~
-reference compliant versions of the ~timeout~ and ~tar~ commands.  You can view the
-documentation and customize these variables with (~M-x customize-group package-build~).
+1. Build the recipe using any one of these methods:
+   - ~make recipes/<NAME>~ at the CLI
+   - ~M-x package-build-current-recipe~ (~C-c C-c~) from within the recipe file
+     buffer.  In this case, ensure that ~package-build-timeout-executable~ and
+     ~package-build-tar-executable~ reference compliant versions of the
+     ~timeout~ and ~tar~ commands (see: ~M-x customize-group package-build~).
 
-If the repository contains tags for releases, confirm that the correct
-version is detected by running ~MELPA_CHANNEL=stable make recipes/<NAME>~.  The
-version detection can be adjusted by specifying ~:version-regexp~ in
-the recipe (see [[file:README.md#recipe-format][recipe format]] in the README).
+2. If the repository contains tags for releases:
+   - ~make CHANNEL=stable recipes/<NAME>~ will show you what version of
+     your package is detected - check that it's correct
+   - In exceptional cases, specify a ~:version-regexp~ in the recipe
+     (see [[file:README.md#recipe-format][recipe format]] in the README)
 
-Test that the package installs properly by running
-~package-install-file~ from within Emacs and specifying the newly
-built package in the directory specified by
-~package-build-archive-dir~ (default: ~packages/~ directory where
-~package-build~ was loaded). Entering "yes" when prompted after
-pressing ~C-c C-c~ in the recipe buffer also works.
-
-You can optionally run a sandboxed Emacs in which locally-built
-packages will be available for installation along with those already
-in MELPA:
-
-#+BEGIN_SRC
-make sandbox INSTALL=<NAME>
-#+END_SRC
-
-From within Emacs, install and test your package as appropriate. This
-is a useful way to discover missing dependencies.
+3. Test that the package installs properly using any one of these methods:
+   - If you used ~M-x package-build-current-recipe~ in step 1 and answered "yes"
+     when it prompted you, you're already done
+   - ~make INSTALL=<NAME> sandbox~ at the CLI (catches missing dependencies)
+   - ~M-x package-install-file~ from within Emacs, specifying the package
+     you built in ~package-build-archive-dir~ (default: ~packages/~)
 
 ** Opening a pull request
 

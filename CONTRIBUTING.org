@@ -220,7 +220,7 @@ repository and open the pull request.  The pull request description
 will contain a [[file:.github/PULL_REQUEST_TEMPLATE.md][template]] to help guide you through any other details
 you must provide.
 
-Consider the [[https://github.com/github/hub][hub]] command-line utility by [[http://chriswanstrath.com/][defunkt]] which helps simplify
+Consider the official [[https://cli.github.com/][gh]] command-line utility which helps simplify
 this process.
 ** Waiting for reviews and taking feedback into account
 

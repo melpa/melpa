@@ -1,4 +1,4 @@
-* Contributing a new recipe to MELPA
+#+TITLE: Contributing a new recipe to MELPA
 
 MELPA consists of /recipes/, each describing one /package/ in a
 dedicated repository. This document describes how to propose a new
@@ -25,7 +25,7 @@ MELPA. Please follow the guidelines as closely as possible to speed up
 the inclusion process. Guidelines are not strict and evaluated on a
 case by case basis given proper justification.
 
-** What to know before opening a pull request
+* What to know before opening a pull request
 
 New recipe submissions should adhere to the following guidelines:
 
@@ -87,7 +87,7 @@ New recipe submissions should adhere to the following guidelines:
      source file.  The repository should contain a LICENSE or COPYING
      file, formatted so that it can be detected by [[https://github.com/licensee/licensee][common tooling]].
 
-*** Using AI
+** Using AI
 
 Using AI to assist in writing packages or pull requests is not prohibited, but
 the human author must be the *first* and *most thorough* reviewer of any such
@@ -106,7 +106,7 @@ If multiple AI assistants were used, add more "Assisted-by" lines as needed.
 Note that at time of writing [[https://cgit.git.savannah.gnu.org/cgit/emacs.git/tree/AGENTS.md][Emacs itself prohibits LLM-generated contributions]]
 and MELPA's stance on AI-generated packages is under review.
 
-** Making your package ready for inclusion
+* Making your package ready for inclusion
 
 MELPA maintainers control the quality of each recipe and associated
 package. Please spend time following guidelines below as not doing so
@@ -138,7 +138,7 @@ will delay the process.
      repository's state of this tag will be used to generate the
      stable package.
 
-*** Fixing typical problems
+** Fixing typical problems
 
 Packages submitted to MELPA regularly suffer from the same problems,
 which delay review by several days or even weeks. Please double check
@@ -156,13 +156,13 @@ this list before submitting your package:
   compiler this is [[https://www.gnu.org/software/emacs/manual/html_node/elisp/Anonymous-Functions.html][a function reference]].
   E.g., ~(seq-filter #'evenp list)~.
 
-** Preparing a pull request to MELPA
+* Preparing a pull request to MELPA
 
 To submit a pull request to MELPA, you first have to fork and clone
 the [[https://github.com/melpa/melpa][MELPA repository]]. Then, you need to create a recipe file and test
 your recipe.
 
-*** Create a recipe file
+** Create a recipe file
 
 Create a file under the directory specified by
 ~package-build-recipes-dir~ (default: ~recipes/~ directory where
@@ -178,7 +178,7 @@ filename.
 Recipes should try to minimize the size of the resulting package by
 specifying only files relevant to the package.
 
-*** Test your recipe
+** Test your recipe
 
 Please test that the package builds properly by following the steps
 below.  Let ~<NAME>~ denote the filename of the new recipe:
@@ -203,7 +203,7 @@ below.  Let ~<NAME>~ denote the filename of the new recipe:
    - ~M-x package-install-file~ from within Emacs, specifying the package
      you built in ~package-build-archive-dir~ (default: ~packages/~)
 
-** Opening a pull request
+* Opening a pull request
 
 Create a [[https://github.com/magit/magit/wiki/Dedicated-pull-request-branches][dedicated pull request branch]] in your clone of the [[https://github.com/melpa/melpa][MELPA
 repository]] and push this branch to your fork. Finally, go to the MELPA
@@ -213,7 +213,8 @@ you must provide.
 
 Consider the official [[https://cli.github.com/][gh]] command-line utility which helps simplify
 this process.
-** Waiting for reviews and taking feedback into account
+
+* Waiting for reviews and taking feedback into account
 
 MELPA maintainers spend a lot of time reviewing proposed packages and
 also have quite a lot of other non-MELPA-related activities. Please be

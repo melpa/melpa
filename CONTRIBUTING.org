@@ -1,4 +1,4 @@
-#+TITLE: Contributing a new recipe to MELPA
+* Contributing a new recipe to MELPA
 
 MELPA consists of /recipes/, each describing one /package/ in a
 dedicated repository. This document describes how to propose a new
@@ -101,7 +101,13 @@ providing a [[https://docs.kernel.org/process/coding-assistants.html#attribution
 
 Where ~AGENT_NAME~ is the name of the product or framework (e.g. "Claude")
 and ~MODEL_VERSION~ is the corresponding version (e.g. ~claude-opus-4-7~).
-If multiple AI assistants were used, add more "Assisted-by" lines as needed.
+If multiple AI assistants were used, add more indented lines as needed:
+
+#+BEGIN_SRC elisp
+;; Author: Author Name <email@domain>
+;; Assisted-by: AGENT_NAME_1:MODEL_VERSION_1
+;;   AGENT_NAME_2:MODEL_VERSION_2
+#+END_SRC
 
 Note that at time of writing [[https://cgit.git.savannah.gnu.org/cgit/emacs.git/tree/AGENTS.md][Emacs itself prohibits LLM-generated contributions]]
 and MELPA's stance on AI-generated packages is under review.

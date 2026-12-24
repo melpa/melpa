@@ -1,0 +1,4 @@
+(elwl
+ :fetcher git
+ :url "https://git.gay/agnes-li/elwl.git"
+ :files (:defaults "protocols"))

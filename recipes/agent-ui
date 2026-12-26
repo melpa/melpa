@@ -1,0 +1,3 @@
+(agent-ui :fetcher github
+          :repo "smyrgeorge/agent-ui"
+          :files (:defaults "bin" "skills" "assets"))

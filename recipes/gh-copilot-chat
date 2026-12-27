@@ -1,0 +1,4 @@
+(gh-copilot-chat
+  :fetcher github
+  :repo "chep/gh-copilot-chat.el"
+  :old-names (copilot-chat))

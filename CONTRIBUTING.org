@@ -25,7 +25,7 @@ MELPA. Please follow the guidelines as closely as possible to speed up
 the inclusion process. Guidelines are not strict and evaluated on a
 case by case basis given proper justification.
 
-** What to know before opening a pull request
+* What to know before opening a pull request
 
 New recipe submissions should adhere to the following guidelines:
 
@@ -42,9 +42,9 @@ New recipe submissions should adhere to the following guidelines:
 - Reasonably innovative and mature :: MELPA provides a curated set of
      Emacs Lisp packages, not an exhaustive list of every single Emacs
      Lisp file ever created. By default, MELPA maintainers will reject
-     packages that duplicate functionality provided by existing
-     packages, or nascent packages that haven't had time to see real
-     maintenance.  Please try to improve existing packages instead of
+     "pamphletware", nascent packages that haven't had time to see real
+     maintenance, or packages that duplicate functionality provided by
+     existing packages.  Please try to improve existing packages instead of
      creating new ones when possible.
 
 - Official repository :: Packages should be built from the official
@@ -87,12 +87,12 @@ New recipe submissions should adhere to the following guidelines:
      source file.  The repository should contain a LICENSE or COPYING
      file, formatted so that it can be detected by [[https://github.com/licensee/licensee][common tooling]].
 
-*** Using AI
+** Using AI
 
-Using AI to assist in writing your packages is not prohibited, but the
-human author must be the *first* and *most thorough* reviewer of any such
-output.  Please help the MELPA community track AI assistance by providing a
-[[https://docs.kernel.org/process/coding-assistants.html#attribution][Linux-style "Assisted-by" line]] under your files' Author line:
+Using AI to assist in writing packages or pull requests is not prohibited, but
+the human author must be the *first* and *most thorough* reviewer of any such
+output (see [[file:AGENTS.md][AGENTS.md]]).  Please help the MELPA community track AI assistance by
+providing a [[https://docs.kernel.org/process/coding-assistants.html#attribution][Linux-style "Assisted-by" line]] under your files' Author line:
 
 #+BEGIN_SRC elisp
 ;; Author: Author Name <email@domain>
@@ -101,11 +101,18 @@ output.  Please help the MELPA community track AI assistance by providing a
 
 Where ~AGENT_NAME~ is the name of the product or framework (e.g. "Claude")
 and ~MODEL_VERSION~ is the corresponding version (e.g. ~claude-opus-4-7~).
+If multiple AI assistants were used, add more indented lines as needed:
+
+#+BEGIN_SRC elisp
+;; Author: Author Name <email@domain>
+;; Assisted-by: AGENT_NAME_1:MODEL_VERSION_1
+;;   AGENT_NAME_2:MODEL_VERSION_2
+#+END_SRC
 
 Note that at time of writing [[https://cgit.git.savannah.gnu.org/cgit/emacs.git/tree/AGENTS.md][Emacs itself prohibits LLM-generated contributions]]
 and MELPA's stance on AI-generated packages is under review.
 
-** Making your package ready for inclusion
+* Making your package ready for inclusion
 
 MELPA maintainers control the quality of each recipe and associated
 package. Please spend time following guidelines below as not doing so
@@ -137,7 +144,7 @@ will delay the process.
      repository's state of this tag will be used to generate the
      stable package.
 
-*** Fixing typical problems
+** Fixing typical problems
 
 Packages submitted to MELPA regularly suffer from the same problems,
 which delay review by several days or even weeks. Please double check
@@ -152,16 +159,16 @@ this list before submitting your package:
   faces, and leave the user to customise the rest.
 - Prefix function names with #' (i.e., the special form ~function~)
   instead of just ' (i.e., the special form ~quote~) to tell the
-  compiler this is [[https://www.gnu.org/software/emacs/manual/html_node/elisp/Anonymous-Functions.html][a function reference]]. E.g., ~(seq-filter #'evenp
-  list)~.
+  compiler this is [[https://www.gnu.org/software/emacs/manual/html_node/elisp/Anonymous-Functions.html][a function reference]].
+  E.g., ~(seq-filter #'evenp list)~.
 
-** Preparing a pull request to MELPA
+* Preparing a pull request to MELPA
 
 To submit a pull request to MELPA, you first have to fork and clone
 the [[https://github.com/melpa/melpa][MELPA repository]]. Then, you need to create a recipe file and test
 your recipe.
 
-*** Create a recipe file
+** Create a recipe file
 
 Create a file under the directory specified by
 ~package-build-recipes-dir~ (default: ~recipes/~ directory where
@@ -177,42 +184,32 @@ filename.
 Recipes should try to minimize the size of the resulting package by
 specifying only files relevant to the package.
 
-*** Test your recipe
+** Test your recipe
 
 Please test that the package builds properly by following the steps
-below.
+below.  Let ~<NAME>~ denote the filename of the new recipe:
 
-Let ~<NAME>~ denote the filename of the new recipe. Build the recipe
-via ~make recipes/<NAME>~, or with ~C-c C-c~ (~M-x package-build-current-recipe~)
-in the recipe file buffer.  When using (~package-build-current-recipe~), ensure
-that the variables ~package-build-timeout-executable~ and ~package-build-tar-executable~
-reference compliant versions of the ~timeout~ and ~tar~ commands.  You can view the
-documentation and customize these variables with (~M-x customize-group package-build~).
+1. Build the recipe using any one of these methods:
+   - ~make recipes/<NAME>~ at the CLI
+   - ~M-x package-build-current-recipe~ (~C-c C-c~) from within the recipe file
+     buffer.  In this case, ensure that ~package-build-timeout-executable~ and
+     ~package-build-tar-executable~ reference compliant versions of the
+     ~timeout~ and ~tar~ commands (see: ~M-x customize-group package-build~).
 
-If the repository contains tags for releases, confirm that the correct
-version is detected by running ~MELPA_CHANNEL=stable make recipes/<NAME>~.  The
-version detection can be adjusted by specifying ~:version-regexp~ in
-the recipe (see [[file:README.md#recipe-format][recipe format]] in the README).
+2. If the repository contains tags for releases:
+   - ~make CHANNEL=stable recipes/<NAME>~ will show you what version of
+     your package is detected - check that it's correct
+   - In exceptional cases, specify a ~:version-regexp~ in the recipe
+     (see [[file:README.md#recipe-format][recipe format]] in the README)
 
-Test that the package installs properly by running
-~package-install-file~ from within Emacs and specifying the newly
-built package in the directory specified by
-~package-build-archive-dir~ (default: ~packages/~ directory where
-~package-build~ was loaded). Entering "yes" when prompted after
-pressing ~C-c C-c~ in the recipe buffer also works.
+3. Test that the package installs properly using any one of these methods:
+   - If you used ~M-x package-build-current-recipe~ in step 1 and answered "yes"
+     when it prompted you, you're already done
+   - ~make INSTALL=<NAME> sandbox~ at the CLI (catches missing dependencies)
+   - ~M-x package-install-file~ from within Emacs, specifying the package
+     you built in ~package-build-archive-dir~ (default: ~packages/~)
 
-You can optionally run a sandboxed Emacs in which locally-built
-packages will be available for installation along with those already
-in MELPA:
-
-#+BEGIN_SRC
-make sandbox INSTALL=<NAME>
-#+END_SRC
-
-From within Emacs, install and test your package as appropriate. This
-is a useful way to discover missing dependencies.
-
-** Opening a pull request
+* Opening a pull request
 
 Create a [[https://github.com/magit/magit/wiki/Dedicated-pull-request-branches][dedicated pull request branch]] in your clone of the [[https://github.com/melpa/melpa][MELPA
 repository]] and push this branch to your fork. Finally, go to the MELPA
@@ -220,9 +217,10 @@ repository and open the pull request.  The pull request description
 will contain a [[file:.github/PULL_REQUEST_TEMPLATE.md][template]] to help guide you through any other details
 you must provide.
 
-Consider the [[https://github.com/github/hub][hub]] command-line utility by [[http://chriswanstrath.com/][defunkt]] which helps simplify
+Consider the official [[https://cli.github.com/][gh]] command-line utility which helps simplify
 this process.
-** Waiting for reviews and taking feedback into account
+
+* Waiting for reviews and taking feedback into account
 
 MELPA maintainers spend a lot of time reviewing proposed packages and
 also have quite a lot of other non-MELPA-related activities. Please be

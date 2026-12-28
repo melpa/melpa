@@ -1,1 +1,1 @@
-(theman :fetcher codeberg :repo "celesteornato/theman-el" :files ("*.el"))
+(theman :fetcher codeberg :repo "celesteornato/theman-el")

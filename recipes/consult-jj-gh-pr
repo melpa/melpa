@@ -1,0 +1,4 @@
+(consult-jj-gh-pr
+  :fetcher github
+  :repo "lanceberge/consult-jj"
+  :files ("integrations/consult-jj-gh-pr.el"))

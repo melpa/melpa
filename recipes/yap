@@ -1,0 +1,1 @@
+(yap :fetcher github :repo "founden-bot/yap.el")

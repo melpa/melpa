@@ -1,1 +1,3 @@
-(yap :fetcher github :repo "founden-bot/yap.el")
+(yap :fetcher github
+     :repo "founden-bot/offline-voice-coding-kit"
+     :files ("emacs/yap.el"))

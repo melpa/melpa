@@ -1,4 +1,3 @@
 (shen-elisp
- :repo "deech/shen-elisp"
- :fetcher github
- :files ("shen*.el"))
+    :fetcher github
+    :repo "pierre-rouleau/shen-elisp")

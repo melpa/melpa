@@ -1,0 +1,1 @@
+(as-org :fetcher github :repo "agzam/as-org.el")

@@ -1,0 +1,1 @@
+(sv-kalender :fetcher github :repo "impaktor/sv-kalender")

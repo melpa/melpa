@@ -1,0 +1,3 @@
+(magit-flow
+ :fetcher github
+ :repo "wavefunk/magit-flow")

@@ -1,1 +1,2 @@
-(sequed :fetcher github :repo "brannala/sequed")
+(sequed :fetcher github :repo "brannala/sequed"
+        :files (:defaults ("pileup" "pileup/Makefile" "pileup/*.c")))

@@ -1,0 +1,3 @@
+(ilist-plus :fetcher github
+            :repo "benleis1/ilist-plus"
+            :files ("ilist-plus.el"))

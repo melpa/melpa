@@ -1,0 +1,1 @@
+(magento-cache-clean :fetcher github :repo "emacs-magento/magento-cache-clean.el")

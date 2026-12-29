@@ -3,7 +3,7 @@ version: "3"
 services:
   nginx:
     build: ./nginx
-    image: melpa/nginx:v3
+    image: melpa/nginx:v4
     restart: unless-stopped
     volumes:
       - /mnt/volume/melpa:/mnt/store/melpa:ro
@@ -44,7 +44,7 @@ services:
       - /mnt/volume/melpa:/mnt/store/melpa
   rsyncd:
     build: ./rsyncd
-    image: melpa/rsyncd:v3
+    image: melpa/rsyncd:v4
     restart: unless-stopped
     ports:
       - "873:873"

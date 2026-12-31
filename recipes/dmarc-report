@@ -1,0 +1,5 @@
+(dmarc-report :fetcher github
+              :repo "arthurgleckler/dmarc-report"
+              :files ("dmarc-report.el"
+                      "dmarc-core.el"
+                      "dmarc-backend-folder.el"))

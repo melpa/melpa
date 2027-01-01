@@ -1,0 +1,3 @@
+(jenkins-browser
+ :fetcher github
+ :repo "bigjust/jenkins-browser.el")

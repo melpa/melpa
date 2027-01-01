@@ -1,0 +1,4 @@
+(aura-lang
+ :fetcher github
+ :repo "cybrid-systems/aura-lang"
+ :files ("aura-lang.el" ("grammar" "grammar/aura.tmLanguage.json")))
